@@ -1,0 +1,11 @@
+splat64[mips]==0.50.1
+spimdisasm==1.43.0
+rabbitizer==1.16.2
+colorama
+watchdog
+levenshtein
+cxxfilt
+pycparser==2.23
+libclang==18.1.1
+toml
+pynacl

@@ -1,0 +1,121 @@
+FORMA = Kain.forma g_equipo_forma g_golpes_cuadros@ Kain_CambiaForma#0 Sprite_CargaForma#0 Sprite_LeeForma#0 \
+        Kain_RecibeGolpe:forma Kain_RecibeEfecto:h
+ARMADURA = Kain.armadura
+HECHIZO = g_hechizo g_hechizo_coste@ g_hechizo_cargas@ Inventario_DaHechizo#0 Inventario_DaObjeto#0 \
+        Kain_OfreceEnAltar:a[] Marcador_DibujaElegido:n
+EQUIPO = Inventario.equipo[] Inventario_DaEquipo#0 Inventario_AbreEquipo:p[] Voz_EncolaDeSeccion:n
+DA_FORMA = Inventario_DaForma#0
+LISTA = Inventario_LeeLista#0 Inventario_DibujaLista#0 g_lista_cursor@ g_lista_primera@ g_lista_elegido@
+ICONO = g_inventario_icono g_iconos@ g_iconos_mueven@ g_iconos_fichas@ g_iconos_pixeles@ g_iconos_lista@
+RAPIDA = Inventario_AbreRapida#0 Inventario_DibujaRapida#0 Inventario_PoneEnRapida#0 g_rapidas@ g_rapidas_elegida@ \
+        g_rapidas_hay@ g_hechizo_gasta
+HUECO = g_rapidas_elegida[] g_rapidas[]@ g_rapidas[][] Inventario_AbreRapida:k Inventario_SubeRapida:v
+PAD | = g_botones g_botones_antes g_boton_ataque g_boton_hechizo g_boton_accion g_boton_formas g_trucos_botones[][] \
+        Opciones_AsignaBoton#0 Mando_Direccion#0 Video_Reproduce:botones
+DIR = Objeto.dir Objeto.dir_golpe Objeto.dir_anim Kain.dir Kain.dir_empuje Kain.anim Efecto.dir Efecto.dir_anim \
+        Murcielago.dir Mando_Direccion() Mando_Direccion:dir[] g_kain_primero@ g_personajes_primero[]@ Kain_DaPaso#0 \
+        Kain_DaPaso:d Objeto_DaPaso:dir Objeto_CreaDePlantilla#4 Objeto_MandaA#3 Efecto_LanzaObjeto:t[] \
+        Nupraptor_LanzaFila:dir[] Objeto_PoneJuntoAKain:d
+LADO | = Casilla_DaDireccion:dir Objeto_DaDireccionCasilla:dir Objeto_PersigueSiVe:n Objeto_MiraADestino:d \
+        Objeto_EstaAlineado:d Objeto_VuelveASuZona:d Kain_RecibeGolpe:n
+TIEMPO = g_tiempo Particula_PreparaTiempo#0 Mapa_CargaSeccion:m
+TRAMO = g_tramo_dia
+LUNA = g_luna g_dia_luna
+SONIDO = Sonido_Toca#0 Sonido_TocaEn#0 Sonido_TocaPitch#0 Sonido_SubeSiguiente#1 Sonido_CargaEfecto#1
+KAIN = Kain.estado g_kain_estado_antes
+ACCION = Kain.accion g_kain_pasos@ g_kain_orden@ g_kain_primero[]@ g_kain_accion_antes
+CONJURO = Kain.tipo_hechizo g_hechizo_propio[]
+NUMERO = g_ocupacion[][] Efecto.lanzador Efecto.objetivo Objeto_MiraCasilla:v Kain_PruebaCasilla:v Kain_PruebaCasilla() \
+        Kain_BuscaCercano:v Objeto_GolpeaAlrededor:v Objeto_GolpeaDelante:v Efecto_PreparaMancha:v \
+        Efecto_ChocaEnPunto:v Efecto_ChocaAlrededor:k Efecto_BuscaObjetivo:c Efecto_GolpeaZona:v Efecto_Avanza:v \
+        Efecto_GolpeaAlSalir:c Efecto_GolpeaDelante:v Efecto_SigueLanzamiento:v Efecto_GiraHaciaObjetivo:k
+PERSONAJE = Objeto.tipo Efecto.tipo_lanzador g_tipos_animaciones@ Mapa_SecaFuente:tipo \
+        Sonido_TocaArmaTipo#0 Kain_Agarra:t Objeto_MarcaCasillas:t
+JEFE = g_jefe
+OBJETO = Objeto.estado
+ANIM = Objeto.anim g_tipos_animaciones[]@ g_personajes_primero[][]@ g_personajes_orden[]@
+MODO = Objeto.modo
+ATAQUE = Objeto.ataque Objeto.ataque2
+FASE = Objeto.fase
+CASILLA = Mapa.tipos[][] Kain.casilla Kain_PruebaCasilla:c Kain_PisaSuelo:t \
+        Kain_PreparaSalto:t Kain_Dibuja:t Kain_Dibuja:u Kain_GastaEnergia:casilla Kain_DaPaso:c Zona_MarcaTodas:row[] \
+        Zona_AbreHechas:row[] Objeto_DaPaso:r
+HAY = Objeto_MiraCasilla() Kain_PruebaCasilla() Objeto_DaPaso:r
+BANDERA | = Objeto.banderas
+CLASE = Objeto.clase
+SANGRE = Objeto.sangre
+QUITADO = Objeto.quitado Objeto_Desaparece#1
+CUERPO = Objeto.efecto Objeto_RecibeAtaque#1 SistemaParticulas.tipo Particula_MueveCuerpo:tipo Particula_MueveSangre:t \
+        Particula_AtiendeObjeto:t Objeto.quitado
+PROYECTIL = Efecto.tipo Kain.tipo_efecto Efecto_LanzaObjeto#1 Malek_DisparaAbanico:a
+EFECTO = Efecto.estado Nupraptor_LanzaFila:e->estado Nupraptor_MueveFila:e->estado Nupraptor_DibujaFila:e->estado \
+        Nupraptor_DaVueltaFilas:e->estado Nupraptor_ApagaEfectos:e->estado Nupraptor_MueveCorro:e->estado \
+        Nupraptor_DibujaCorro:e->estado DeJoule_DibujaCorro:e->estado Efecto_Dibuja:c
+FILA = Nupraptor_LanzaFila:e->estado Nupraptor_MueveFila:e->estado Nupraptor_DibujaFila:e->estado \
+        Nupraptor_DaVueltaFilas:e->estado Nupraptor_ApagaEfectos:e->estado
+CORRO_NUPRAPTOR = Nupraptor_LanzaCorro:e->estado Nupraptor_MueveCorro:e->estado
+CORRO_DEJOULE | = DeJoule_LanzaCorro:e->estado DeJoule_MueveCorro:e->estado DeJoule_DibujaCorro:e->estado \
+        DeJoule_ApagaCorro:p->estado
+PEGA | = Efecto.banderas Hechizo.banderas Objeto.ataque_banderas Objeto.ataque2_banderas
+PROPIO = EfectoKain.tipo
+MARCHA = EfectoKain.estado
+ESPECIAL = CasillaEspecial.tipo
+TELEPORT = Kain.teleport
+IMAGEN = g_imagen_visible
+ACTIVA | = Regla.flags
+REGLA | = Regla.estado
+SENAL = Senal_Cambia#1 Luz_CambiaGrupo#1
+RECOGIDA = Recogida.estado Recogida_Dibuja:s Sonido_TocaRecogida#0
+ZONA = Zona.estado Zona_BuscaDelante:t
+VUELA = Zona.vuela
+ALUMBRA | = Luz.modo Luz_Ilumina#7
+LUZ | = Luz.estado
+PARPADEO = Luz.parpadeo
+ELEMENTO | = ElementoEscena.id
+ESCENA | = ElementoEscena.banderas
+ALTAR = g_altar
+GASTA | = g_formas_gastan
+VIDEO = Video_Pone#0 Juego_HaceTransicion#0 g_transicion
+EXTRA = Video_PoneExtra#0
+FINAL = g_final
+CREDITOS = Creditos_Muestra#0 Creditos_CargaFondo#0 Creditos_DibujaFrases#0 Creditos_AnadeFrase#1
+DESTINO = g_destino g_objetivo Plano_PoneObjetivo:orden[] Plano_DescubreSecciones:orden[] \
+        Plano_Muestra:sig[] Plano_Muestra:ant[]
+OBJETIVO = Plano_PoneObjetivo#0 Plano_DescubreSecciones#0 Plano_PoneObjetivo:nivel[]
+PLANO = Plano_Muestra#0
+CARGA = Mapa_CargaSeccion#2
+CANCION = Mapa_CargaSeccion#3
+VUELVE = g_vuelve_de
+PETICION = PeticionCD.estado
+CAMBIO | = g_marcador_cambios
+RESULTADO = g_resultados@
+OPCION = g_opcion
+VOLUMEN = g_opcion_volumen g_ajustes@ Opciones_DibujaBarra#0
+BOTON = g_opcion_boton g_botones_elegidos@
+FIGURA = Opciones_AsignaBoton#1
+INICIO = Juego_MuestraInicio:op Juego_DibujaInicio#0
+AVISO = Partida_MuestraAviso#0
+AVISA = Partida_MuestraAviso#1
+RESPUESTA = Partida_MuestraAviso() Partida_EligeTarjeta:ok \
+        Partida_EligeArchivo:ok Partida_MenuGuarda:ok Partida_MenuCarga:ok Partida_MenuCarga()
+TARJETA = g_tarjeta1 g_tarjeta2 Tarjeta_PideEstado() Tarjeta_MiraPuerto() Tarjeta_MiraPuerto:r Tarjeta_MiraRanuras:r \
+        Partida_Lee:r Partida_Escribe:r Tarjeta_Formatea()
+LLEGA = Tarjeta_EsperaSw() Tarjeta_EsperaHw() Tarjeta_PideEstado:ret Tarjeta_PideEstado:r
+ARCHIVO = g_archivos_estado[]
+HECHO = g_partida_hecho
+CARTEL = Partida_DibujaCartel#0 Partida_EligeTarjeta:texto[]
+PARA = Partida_EligeTarjeta#1
+ENTRADA = Partida_EligeEntrada#1 Partida_EligeArchivo#1
+AUDIO = g_audio_tipo Audio_Empieza#1 Mapa_CargaSeccion:tipo Juego_Ejecuta:tipo
+COMENTA = Voz_EncolaAviso#0
+COLORES = GetTPage#0 Imagen_Carga#2 Imagen_Sube#1 Inventario_CalculaPaginas:colores[] Marcador_CalculaPaginas:colores[] \
+        LoadTPage#1
+MEZCLA = GetTPage#1 Imagen_Carga#3 g_huecos_modo[] LoadTPage#2
+TRUCO = Juego_HaceTruco#0 g_truco g_truco_empezado
+FIJA = Pantalla_MuestraFija#0
+MARCADOR = Marcador_CargaImagenes#0
+GRUPO = Paleta_SubeAGrupo#3
+PALETA = Paleta_SubeAGrupo#2 Paleta_SubeConSombra#2
+TINTE = Paleta_Tine#2
+FRENA = Hechizo_FrenaObjetos#0
+SALVO = Partida_MuestraAviso#0>=10 Objeto_DaPaso:dir=1

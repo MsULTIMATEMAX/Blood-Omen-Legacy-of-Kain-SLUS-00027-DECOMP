@@ -1,0 +1,678 @@
+name: main
+sha1: 7872fc3f11db95d92014b152e0e4c43372d93d9d
+options:
+  basename: main
+  target_path: disks/SLUS_000.27
+  elf_path: build/main.elf
+  base_path: ..
+  ld_align_section_vram_end: False
+  ld_align_segment_vram_end: False
+  ld_bss_is_noload: True
+  platform: psx
+  compiler: PSYQ
+
+  # asm_path: asm
+  # src_path: src
+  # build_path: build
+  # create_asm_dependencies: True
+
+  ld_script_path: build/main.ld
+  ld_dependencies: True
+
+  find_file_boundaries: False
+  gp_value: 0x800A7BD8
+  # ld_gp_expression: main_SCOMMON_START + 0x7FF0
+
+  o_as_suffix: True
+  use_legacy_include_asm: False
+
+  section_order: [".rodata", ".text", ".data", ".bss"]
+  # auto_link_sections: [".data", ".rodata", ".bss"]
+
+  symbol_addrs_path:
+    - config/symbol_addrs.txt
+    - config/nombres.txt
+  reloc_addrs_path:
+    - config/reloc_addrs.txt
+
+  undefined_funcs_auto_path: build/undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/undefined_syms_auto.txt
+
+  extensions_path: tools/splat_ext
+
+  subalign: 4
+
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+  # Uncomment this line if you need to use the maspsx reorder workaround hack
+  # https://github.com/mkst/maspsx?tab=readme-ov-file#include_asm-reordering-workaround-hack
+  include_asm_macro_style: maspsx_hack
+segments:
+  - name: header
+    type: header
+    start: 0x0
+
+  - name: main
+    type: code
+    start: 0x800
+    vram: 0x80010000
+    # bss: 0x800A8198-0x801F6B68, lo limpia el arranque (0x80077260)
+    bss_size: 0x14E9D0
+    subsegments:
+      - [0x800, .rodata, main] # "pill.big" (main)
+      - [0x80C, .rodata, Juego_Ejecuta] # "BIGSPELS.TIM" y "POWERUP.TIM" (Juego_Ejecuta)
+      - [0x828, .rodata, Pantalla_MuestraFija] # cuatro imagenes de Pantalla_MuestraFija
+      - [0x860, .rodata, Juego_Varios] # "PRE_STAT.TIM" y "GAM_STAT.TIM" (Juego_HaceTransicion)
+      - [0x880, .rodata, Mapa_CargaSeccion] # "GAME/M0000000.CMP", "POWERUP.TIM" y tres GRPnnnnn.CTM (Mapa_CargaSeccion)
+      - [0x8D0, .rodata, Sprite_Personajes] # "EFF00000.SDR" y tabla de 51 bytes (Sprite_CargaEfectos), "CHAR0000.SHA" (Sprite_CargaPersonaje), "LOADING0.TIM" y "LOADING1.TIM" (Pantalla_PreparaCarga), tabla de saltos del switch de Mapa_MiraTeleport
+      - [0xA2C, .rodata, Imagen_Carga] # "MALEKS.TIM", "BIGSPELS.TIM", "POWERUP.TIM" y "NUPPIES.TIM" (Imagen_Carga)
+      - [0xA60, .rodata, Mapa_CargaTextura] # nombres de texturas de casillas "GRP00043.CTM" a "GRP00081.CTM" (Mapa_CargaTextura)
+      - [0xB10, .rodata, Inventario_Menu] # "POWERUP.TIM" (Inventario_Abre), tablas tp, x e y de Inventario_CalculaPaginas y "GAME/VORTTIM.ALL" (Inventario_CargaImagenes)
+      - [0xBA8, .rodata, Inventario_AbreFicha] # tablas x, fx, y y fy y "ITEM00.TIM" (Inventario_AbreFicha)
+      - [0xBF4, .rodata, Inventario_DibujaHuecos] # tablas x e y locales de Inventario_DibujaHuecos
+      - [0xC14, .rodata, Inventario_DibujaLista] # tablas x, y y h locales de Inventario_DibujaLista
+      - [0xC3C, .rodata, Inventario_DibujaElegido] # tabla x local de Inventario_DibujaElegido
+      - [0xC48, .rodata, Marcador_DibujaRetrato] # "STWAD00.TIM" (Marcador_DibujaRetrato)
+      - [0xC54, .rodata, Inventario_DibujaKain] # "INV_WAD0.TIM" e "INVWEAP0.TIM" (Inventario_DibujaKain)
+      - [0xC74, .rodata, Inventario_SubeRapida] # "ST_ITEMS.SDP" (Inventario_SubeRapida)
+      - [0xC84, .rodata, Inventario_DibujaCantidad] # tabla x local de Inventario_DibujaCantidad
+      - [0xC90, .rodata, Inventario_DibujaPiezas] # tablas y, u y v locales de Inventario_DibujaPiezas
+      - [0xCFC, .rodata, Sprite_Lectura] # nombres largos de g_nombre_hechizos y g_nombre_proyectiles, tablas x e y de Inventario_DibujaIcono, tablas y nombres de archivo de Sprite_LeeForma a Sprite_CargaGlobmiss
+      - [0xE54, .rodata, Recogida_DibujaEnergia] # tabla rgb local de Recogida_DibujaEnergia
+      - [0xE64, .rodata, Kain_Movimiento] # constantes y tablas de saltos de Kain sobre el mapa
+      - [0x1598, .rodata, Objeto_Movimiento] # tablas locales y tablas de saltos de los objetos
+      - [0x16AC, .rodata, Particula_Sangre] # tablas locales de Particula_LlevaAKain y Particula_AtiendeObjeto y de saltos de Objeto_RecibeAtaque y Particula_AtiendeObjeto
+      - [0x17B0, .rodata, Kain_Animacion] # tabla t local de Kain_EntraEnObjeto y tabla de saltos de Kain_Anima
+      - [0x17FC, .rodata, Marcador_CalculaPaginas] # tablas modo, x e y locales de Marcador_CalculaPaginas
+      - [0x1844, .rodata, Marcador_CargaImagenes] # "GAME/GAM.ALL" (Marcador_CargaImagenes)
+      - [0x1854, .rodata, Depura_Contador] # tabla de horas y textos de Depura_MuestraEstado
+      - [0x18D4, .rodata, Particula_Tiempo] # tabla t local de Particula_EmpiezaTiempo y Particula_MueveTiempo
+      - [0x18E4, .rodata, Inventario_CargaRapida] # "STATOBJS.SDP" (Inventario_CargaRapida)
+      - [0x18F4, .rodata, Inventario_ListaRapida] # posiciones de la cruz de objetos, tablas del marco y tabla de saltos de Hechizo_Elige
+      - [0x1A00, .rodata, Plano_Muestra] # tablas sig y ant locales y "POWERUP.TIM" de Plano_Muestra
+      - [0x1A24, .rodata, Plano_Prepara] # "MAPNEW0.TIM", "MAPNEW1.TIM" y "MAPGLOW.SDT" (Plano_Prepara)
+      - [0x1A48, .rodata, Plano_DibujaParte] # tabla mapas local de Plano_DibujaParte
+      - [0x1A58, .rodata, Pantalla_MuestraVP] # "VP00000.TIM" (Pantalla_MuestraVP)
+      - [0x1A64, .rodata, Pantalla_MuestraBatalla] # "BATTLE00.TIM" (Pantalla_MuestraBatalla)
+      - [0x1A74, .rodata, Plano_Objetivos] # tablas lista y nivel de Plano_DescubreSecciones y Plano_PoneObjetivo
+      - [0x1AA8, .rodata, Objeto_Dispara] # tabla resta local de Objeto_Dispara
+      - [0x1AB8, .rodata, Hechizo_Acciones] # tablas orden y vecinas locales de Malek_DisparaAbanico, "BEGUILE.SDR" local de Hechizo_CargaBeguile, tabla de saltos de Hechizo_MataTodos
+      - [0x1AFC, .rodata, Efecto_Impactos] # tabla local de Efecto_Avanza y tabla de saltos de Hechizo_AlcanzaObjeto
+      - [0x1B28, .rodata, Kain_MueveMurcielagos] # tablas giro y rumbo locales de Kain_MueveMurcielagos
+      - [0x1B6C, .rodata, Sprite_CargaTexto] # "TEXT.SDR" (Sprite_CargaTexto)
+      - [0x1B78, .rodata, Inventario_Hallazgos] # tablas objetos, inicio, cuantos y voz locales de Inventario_DaObjeto, tabla t local de Zona_Activa, tabla de saltos de Inventario_RecogeDelSuelo
+      - [0x1C2C, .rodata, Kain_RecibeEfecto] # tabla de animacion local de Kain_RecibeEfecto
+      - [0x1C38, .rodata, Batalla_Bandos] # "Section Spawning for section! Interval = %d" (Batalla_Empieza)
+      - [0x1C68, .rodata, Video] # nombres de los videos
+      - [0x1EC0, .rodata, Sonido] # tamanos de los efectos (Sonido_ReparteMemoria), bloque final ADPCM y tablas de saltos (las de las funciones en ensamblador las reparte splat)
+      - [0x2428, .rodata, Pill] # "\\KAIN\\PILL.BIG;1" (Pill_Abre) y "GAME/" (Pill_BuscaArchivo)
+      - [0x2444, .rodata, Pill_ErrorFatal] # texto de Pill_ErrorFatal
+      - [0x247C, .rodata, Jefe_Preparacion] # "NUPPIES.TIM" y "MALEKS.TIM" (Jefe_Prepara y Jefe_CargaImagen)
+      - [0x2494, .rodata, Audio] # "GAME/", "SONG00.VAG", "AV0000.FAG" y "DES00.FAG" (Audio_Empieza), tabla del switch de Audio_Rellena
+      - [0x24E0, .rodata, Opciones_Menu] # "HIOPTION.TIM" y "LOOPTION.TIM" (Opciones_CargaMenu), tabla del switch de Opciones_AbreMenu
+      - [0x2520, .rodata, Opciones_AbreVolumen] # "GAME/MUSTEST.VAG" (Opciones_AbreVolumen)
+      - [0x2534, .rodata, Opciones_CargaVolumen] # "HIVOLUME.TIM" y "LOVOLUME.TIM" (Opciones_CargaVolumen)
+      - [0x2554, .rodata, Opciones_CargaVideos] # "VIDEOS.SDP", "HIVIDEO.TIM" y "LOVIDEO.TIM" (Opciones_CargaVideos)
+      - [0x2578, .rodata, Opciones_CargaBotones] # "HICONFIG.TIM" y "LOCONFIG.TIM" (Opciones_CargaBotones)
+      - [0x2598, .rodata, Nupraptor_LanzaFila] # tabla t local de Nupraptor_LanzaFila
+      - [0x25C8, .rodata, Nupraptor_MueveFila] # tablas vel, u y v locales de Nupraptor_MueveFila
+      - [0x2628, .rodata, Nupraptor_Corro] # tablas tu y tv locales de Nupraptor_MueveCorro, tabla opuesta local de Nupraptor_GolpeaConCorro
+      - [0x2668, .rodata, Partida_Menus] # textos y tablas del menu de la tarjeta
+      - [0x2744, .rodata, Marcador_Reinicia] # "GAM_STAT.TIM" (Marcador_Reinicia)
+      - [0x2754, .rodata, Kain_DaGolpeado] # tabla giro local de Kain_DaGolpeado
+      - [0x2760, .rodata, Azimuth_LlamaAyudante] # tabla pos local de Azimuth_LlamaAyudante
+      - [0x2780, .rodata, Moebius] # tabla de voces local de Moebius_LlamaAyudantes, tabla de saltos de Moebius_PoneEtapa
+      - [0x27C8, .rodata, Mortanius_DaRadio] # tabla del switch de Mortanius_DaRadio
+      - [0x27E8, .rodata, Bane_PoneCharco] # tabla de piezas local de Bane_PoneCharco
+      - [0x28E8, .rodata, DeJoule_GolpeaConCorro] # tabla opuesta local de DeJoule_GolpeaConCorro
+      - [0x2908, .rodata, Unspoken] # tabla dir local de Unspoken_Avanza
+      - [0x2914, .rodata, Resultados_Carga] # "PRESTIGE.TIM" y "STATUS.TIM" (Resultados_Carga)
+      - [0x2930, .rodata, Creditos] # textos de los creditos y nombres de los rangos
+      - [0x2A2C, .rodata, Voz_Escenas] # tabla filas de Voz_EncolaDeSeccion y tablas de saltos de Voz_EncolaDeSeccion y Voz_SigueEscena
+      - [0x2C10, .rodata, Imagen_CargaPowerup] # "POWERUP.TIM" (Imagen_CargaPowerup)
+      - [0x2C1C, .rodata, Pantalla_MuestraMVP] # "MVP00000.TIM" (Pantalla_MuestraMVP)
+      - [0x2C2C, .rodata, Juego_PoneEtapa] # tabla de saltos de Juego_PoneEtapa
+      - [0x2C58, rodata, 2C58]
+      - [0x370C, c, main]
+      - [0x37D0, c, Juego_Ejecuta]
+      - [0x4518, c, Kain_GastaEnergia]
+      - [0x47CC, c, Hechizo_ApagaTodos]
+      - [0x47EC, c, Juego_AtiendeBotones]
+      - [0x4E3C, c, Pantalla_MuestraFija]
+      - [0x4F48, c, Pantalla_Borra]
+      - [0x4FC0, c, Juego_CalculaPaginas]
+      - [0x4FE8, c, Juego_Varios]
+      - [0x6088, c, Imagen_SumaNombre]
+      - [0x60B8, c, Azar_Entre]
+      - [0x6128, c, Mapa_PoneValoresIniciales]
+      - [0x6160, c, Pantalla_Buferes]
+      - [0x6634, c, Luz_Rellena]
+      - [0x6734, c, Luz_AcercaAlFondo]
+      - [0x69F4, c, Luz_PoneEnPoligono]
+      - [0x6AEC, c, Luz_PoneEnSprite]
+      - [0x6DB0, c, Luz_RellenaAlAzar]
+      - [0x6F0C, c, Luz_RellenaCuadrado]
+      - [0x6FF0, c, Luz_Ilumina]
+      - [0x7A38, c, Luz_CuentaParpadeo]
+      - [0x7AC4, c, Luz_IluminaCercanas]
+      - [0x7C50, c, Luz_IluminaTodas]
+      - [0x7D04, c, Pantalla_PreparaBloque]
+      - [0x7E44, c, Pantalla_PreparaPoligonos]
+      - [0x7EC8, c, Mapa_CalculaPaginas]
+      - [0x7F60, c, Mapa_Dibuja]
+      - [0x8014, c, Mapa_DibujaBajas]
+      - [0x89D0, c, Mapa_DibujaAltas]
+      - [0x918C, c, Pantalla_DibujaTabla]
+      - [0x91AC, c, Mapa_CargaSeccion]
+      - [0x9FA4, c, Sprite_Personajes]
+      - [0xB2F8, c, Pantalla_LimpiaTablas]
+      - [0xB3E4, c, Mando_Lee]
+      - [0xB5DC, c, Juego_HaceTruco]
+      - [0xB65C, c, Imagen_Carga]
+      - [0xB9B8, c, Imagen_Lee]
+      - [0xBCE4, c, Mapa_CargaTextura]
+      - [0xC0C0, c, Inventario_Menu]
+      - [0xD970, c, Inventario_AbreFicha]
+      - [0xDE50, c, Inventario_EligeHueco]
+      - [0xE100, c, Inventario_DibujaHuecos]
+      - [0xE37C, c, Inventario_MueveCursor]
+      - [0xE42C, c, Inventario_DibujaLista]
+      - [0xE72C, c, Inventario_LeeLista]
+      - [0xE77C, c, Inventario_RefrescaPantalla]
+      - [0xE944, c, Inventario_DibujaElegido]
+      - [0xE9FC, c, Inventario_AnimaIconos]
+      - [0xEB5C, c, Inventario_DibujaIconos]
+      - [0xEC4C, c, Marcador_DibujaRetrato]
+      - [0xED8C, c, Inventario_DibujaKain]
+      - [0xEFC8, c, Inventario_SubeRapida]
+      - [0xF1A8, c, Inventario_DibujaCantidad]
+      - [0xF418, c, Inventario_DibujaFlechas]
+      - [0xF510, c, Inventario_DibujaPiezas]
+      - [0xF6AC, c, Paleta_SubeRGB]
+      - [0xF7C0, c, Inventario_SubeImagen]
+      - [0xF814, c, Sprite_Lectura]
+      - [0x11D8C, c, Escena_Dibuja]
+      - [0x12200, c, Poligono_DibujaGrisFT4]
+      - [0x12268, c, Poligono_DibujaGrisGT4]
+      - [0x1230C, c, Escena_ArmaLista]
+      - [0x126DC, c, Escena_ApuntaZonas]
+      - [0x12854, c, Escena_ApuntaRecogidas]
+      - [0x12960, c, Escena_ApuntaEfectos]
+      - [0x12B98, c, Escena_ApuntaLuces]
+      - [0x12CB4, c, Escena_Compara]
+      - [0x12CFC, c, Recogida_Dibuja]
+      - [0x12DBC, c, Luz_Dibuja]
+      - [0x12FE8, c, Zona_Dibuja]
+      - [0x134C8, c, Recogida_DibujaObjeto]
+      - [0x13848, c, Recogida_DibujaEnergia]
+      - [0x13BD4, c, Recogida_BalanceaEnergia]
+      - [0x13D44, c, Recogida_DibujaVida]
+      - [0x14000, c, Recogida_BalanceaVida]
+      - [0x14170, c, Recogida_GiraObjeto]
+      - [0x142F0, c, Recogida_DibujaEnergiaMax]
+      - [0x146B0, c, Recogida_MueveEnergiaMax]
+      - [0x14898, c, Recogida_DibujaVidaMax]
+      - [0x14B1C, c, Recogida_MueveVidaMax]
+      - [0x14C6C, c, Recogida_DibujaSinLuz]
+      - [0x14EF4, c, Juego_PreparaPoligonos]
+      - [0x1559C, c, Poligono_IniciaFT4]
+      - [0x155F4, c, Poligono_IniciaGT4]
+      - [0x1564C, c, Poligono_IniciaSprt]
+      - [0x15704, c, Recogida_PreparaPoligono]
+      - [0x157A0, c, Kain_Dibuja]
+      - [0x15C74, c, Kain_DibujaRastro]
+      - [0x16048, c, Objeto_Dibuja]
+      - [0x1644C, c, Objeto_DibujaConParticulas]
+      - [0x1665C, c, Objeto_DibujaSegunTipo]
+      - [0x16888, c, Objeto_DibujaRealce]
+      - [0x16A88, c, Objeto_DibujaNormal]
+      - [0x16B0C, c, Objeto_DibujaParpadeo]
+      - [0x16CC0, c, Objeto_QuitaParticulas]
+      - [0x16D90, c, Kain_Movimiento]
+      - [0x1BEFC, c, Kain_ActivaDelante]
+      - [0x1BFCC, c, Kain_AgarraFuente]
+      - [0x1C0B8, c, Kain_OyeCercano]
+      - [0x1C12C, c, Kain_Agarra]
+      - [0x1C200, c, Kain_BuscaCercano]
+      - [0x1C370, c, Kain_PoneEnCasilla]
+      - [0x1C4AC, c, Kain_PoneEnPunto]
+      - [0x1C554, c, Camara_GuardaAnterior]
+      - [0x1C59C, c, Kain_Destella]
+      - [0x1C7E4, c, Luz_BuscaApagada]
+      - [0x1C860, c, Luz_Enciende]
+      - [0x1C92C, c, Senal_AvanzaRelojes]
+      - [0x1CB3C, c, Regla_AplicaNumero]
+      - [0x1CC9C, c, Senal_AcabaRelojes]
+      - [0x1CD78, c, Objeto_TocaAKain]
+      - [0x1CF6C, c, Objeto_TocaCuadroKain]
+      - [0x1D160, c, Efecto_TocaAKain]
+      - [0x1D2B4, c, Efecto_TocaObjeto]
+      - [0x1D45C, c, Objeto_MarcaCasillas]
+      - [0x1D5B4, c, Objeto_OlvidaDestinos]
+      - [0x1D608, c, Objeto_AvanzaTodos]
+      - [0x1DB08, c, Objeto_Movimiento]
+      - [0x20C94, c, Objeto_QuitaVida]
+      - [0x20D2C, c, Kain_RecibeGolpe]
+      - [0x211FC, c, Objeto_VuelveASuZona]
+      - [0x212CC, c, Kain_CompruebaVida]
+      - [0x21468, c, Objeto_SigueEnMapa]
+      - [0x21494, c, Objeto_RevisaQuitados]
+      - [0x215E8, c, Objeto_Apariciones]
+      - [0x22898, c, Objeto_QuitaSegunHora]
+      - [0x22974, c, Depura_CargaFuente]
+      - [0x229CC, c, Memoria_CopiaPalabras]
+      - [0x22A34, c, Memoria_Rellena]
+      - [0x22AE4, c, Memoria_Ceros]
+      - [0x22C4C, c, Memoria_Copia]
+      - [0x22DE8, c, Particula_PreparaTiles]
+      - [0x22E60, c, Particula_PreparaDeSprite]
+      - [0x238E0, c, Particula_PreparaSangre]
+      - [0x23F8C, c, Particula_Sangre]
+      - [0x265A8, c, Poligono_GiraFT4]
+      - [0x26710, c, Particula_DibujaKain]
+      - [0x26944, c, Objeto_DibujaLlamas]
+      - [0x26D70, c, Efecto_PreparaChispas]
+      - [0x26FA0, c, Efecto_DibujaChispas]
+      - [0x271CC, c, Camara_Sacude]
+      - [0x27410, c, Particula_QuitaTodas]
+      - [0x274C4, c, Objeto_Anima]
+      - [0x27C64, c, Kain_Animacion]
+      - [0x29D10, c, Kain_VuelveASuCuerpo]
+      - [0x29EEC, c, Kain_CalculaCuadrosAjenos]
+      - [0x2A168, c, Objeto_PoneEmpujado]
+      - [0x2A184, c, Objeto_DaCuadroGolpeado]
+      - [0x2A1E4, c, Kain_CreaDoble]
+      - [0x2A3A0, c, Marcador_PreparaSprites]
+      - [0x2A538, c, Marcador_CalculaPaginas]
+      - [0x2A690, c, Marcador_DibujaFranja]
+      - [0x2A70C, c, Marcador_CargaImagenes]
+      - [0x2A818, c, Paleta_CopiaQuieta]
+      - [0x2A868, c, Marcador_SubePaletaTramo]
+      - [0x2A8C0, c, Marcador_Atiende]
+      - [0x2A9E4, c, Marcador_RevisaCambios]
+      - [0x2ACFC, c, Marcador_DibujaCambios]
+      - [0x2ADF0, c, Marcador_CopiaFranja]
+      - [0x2AE50, c, Marcador_SigueGolpes]
+      - [0x2AF24, c, Marcador_PoneVida]
+      - [0x2B054, c, Marcador_PoneVidaMax]
+      - [0x2B0B4, c, Marcador_PoneEnergia]
+      - [0x2B104, c, Marcador_PoneEnergiaMax]
+      - [0x2B150, c, Marcador_MueveVida]
+      - [0x2B1E8, c, Marcador_SubeVidaMax]
+      - [0x2B218, c, Marcador_MueveEnergia]
+      - [0x2B290, c, Marcador_SubeEnergiaMax]
+      - [0x2B314, c, Marcador_EmpiezaTramo]
+      - [0x2B370, c, Marcador_AnimaPartes]
+      - [0x2B56C, c, Marcador_TineSangre]
+      - [0x2B784, c, Marcador_DibujaTramo]
+      - [0x2BBBC, c, Marcador_DibujaSalpicadura]
+      - [0x2BF6C, c, Marcador_PintaVida]
+      - [0x2C064, c, Marcador_PintaVidaMax]
+      - [0x2C20C, c, Marcador_DibujaTapa]
+      - [0x2C284, c, Marcador_DibujaReloj]
+      - [0x2C45C, c, Marcador_PintaEnergia]
+      - [0x2C5C4, c, Marcador_EmpiezaSangre]
+      - [0x2C5E8, c, Marcador_RepiteSalpicadura]
+      - [0x2C628, c, Marcador_DibujaPieEnergia]
+      - [0x2C660, c, Marcador_Golpes]
+      - [0x2C854, c, Marcador_BorraSangre]
+      - [0x2C94C, c, Marcador_DibujaSangre]
+      - [0x2CA14, c, Marcador_ColocaSangre]
+      - [0x2CC38, c, Marcador_DibujaSangreDentro]
+      - [0x2CD0C, c, Marcador_GuardaPaletas]
+      - [0x2CDCC, c, Paleta_Tine]
+      - [0x2CF88, c, Kain_Veneno]
+      - [0x2D500, c, Depura_AbreContador]
+      - [0x2D560, c, Depura_ArrancaContador]
+      - [0x2D584, c, Depura_Contador]
+      - [0x2D990, c, Particula_Tiempo]
+      - [0x2E37C, c, Particula_AnimaLlama]
+      - [0x2E784, c, Inventario_AbreRapida]
+      - [0x2ED90, c, Inventario_PreparaRapida]
+      - [0x2EE58, c, Inventario_CargaRapida]
+      - [0x2EEC4, c, Inventario_ListaRapida]
+      - [0x2FC6C, c, Plano_DibujaBalizas]
+      - [0x2FF0C, c, Juego_Principio]
+      - [0x301CC, c, Plano_Muestra]
+      - [0x30E98, c, Plano_TapaDesconocidas]
+      - [0x31AD0, c, Plano_Prepara]
+      - [0x31C44, c, Plano_DibujaParte]
+      - [0x32078, c, Pantalla_MuestraVP]
+      - [0x3236C, c, Pantalla_MuestraBatalla]
+      - [0x3249C, c, Pantalla_BorraVista]
+      - [0x324F0, c, Plano_PreparaZona]
+      - [0x325B8, c, Plano_DibujaZona]
+      - [0x32AF8, c, Paleta_CopiaSemitransparentes]
+      - [0x32BF4, c, Pantalla_CopiaAlOtro]
+      - [0x32CB0, c, Pantalla_CopiaVisible]
+      - [0x32D0C, c, Pantalla_CambiaBufer]
+      - [0x32D74, c, Pantalla_CambiaBufer2]
+      - [0x32DDC, c, Plano_Objetivos]
+      - [0x33000, c, Plano_SubePaleta]
+      - [0x33110, c, Plano_LateObjetivo]
+      - [0x3357C, c, Hechizo_VaciaPropio]
+      - [0x335CC, c, Hechizo_BorraPoligono]
+      - [0x335F4, c, Hechizo_PreparaPoligonos]
+      - [0x33678, c, Hechizo_LlenaEnergia]
+      - [0x336C0, c, Pantalla_PreparaVelo]
+      - [0x33768, c, Hechizo_Usa]
+      - [0x33B0C, c, Hechizo_HaceTeleport]
+      - [0x33B94, c, Hechizo_DibujaDetras]
+      - [0x33DFC, c, Hechizo_DibujaDelante]
+      - [0x34424, c, Objeto_Dispara]
+      - [0x34C40, c, Efecto_Dibuja]
+      - [0x34EFC, c, Hechizo_PreparaRayos]
+      - [0x354B8, c, Hechizo_Acciones]
+      - [0x37C08, c, Pantalla_PreparaFondos]
+      - [0x37C60, c, Efecto_LanzaKain]
+      - [0x37E84, c, Efecto_LanzaPoseido]
+      - [0x381D8, c, Efecto_GolpeaDelante]
+      - [0x38494, c, Hechizo_EmpiezaPropio]
+      - [0x38568, c, Efecto_ChocaEnPunto]
+      - [0x3876C, c, Efecto_ChocaAlrededor]
+      - [0x389F8, c, Efecto_Impactos]
+      - [0x397F0, c, Efecto_Rebota]
+      - [0x39824, c, Hechizo_AnimaPropio]
+      - [0x39B74, c, Kain_CambiaForma]
+      - [0x39EDC, c, Kain_PreparaMurcielagos]
+      - [0x39FBC, c, Kain_MueveMurcielagos]
+      - [0x3A8D0, c, Zona_Golpea]
+      - [0x3AAB8, c, Kain_DibujaHumo]
+      - [0x3AD5C, c, Kain_DibujaOndas]
+      - [0x3AEA4, c, Bane_DibujaOndas]
+      - [0x3AFF0, c, Particula_DibujaHumo]
+      - [0x3B248, c, Kain_DibujaAparece]
+      - [0x3B2D8, c, Kain_DibujaParpadeo]
+      - [0x3B358, c, Kain_SueltaParticulas]
+      - [0x3B398, c, Efecto_GiraHaciaObjetivo]
+      - [0x3B658, c, Kain_EmpiezaVueloForzado]
+      - [0x3B72C, c, Azar_LlenaTabla]
+      - [0x3B77C, c, Azar_DeTabla]
+      - [0x3B7A0, c, Particula_ReservaSistema]
+      - [0x3B7E0, c, Poligono_DaTamanoFT4]
+      - [0x3B858, c, Poligono_DaTamanoGT4]
+      - [0x3B8D0, c, Poligono_PreparaFT4]
+      - [0x3B948, c, Poligono_PreparaGT4]
+      - [0x3B9F4, c, Sprite_SubeCuadroCeros]
+      - [0x3BB6C, c, Sprite_SubeCuadro]
+      - [0x3BD8C, c, Sprite_SubeCuadroEn]
+      - [0x3BE24, c, Sprite_CalculaPosiciones]
+      - [0x3BE70, c, Paleta_SubeConSombra]
+      - [0x3C00C, c, Paleta_SubeAGrupo]
+      - [0x3C0E4, c, Poligono_VolteaFT4]
+      - [0x3C174, c, Poligono_VolteaGT4]
+      - [0x3C204, c, Poligono_AgrandaFT4]
+      - [0x3C2D8, c, Poligono_AgrandaGT4]
+      - [0x3C3AC, c, Poligono_ColocaCuadroFT4]
+      - [0x3C49C, c, Poligono_ColocaCuadroGT4]
+      - [0x3C598, c, Poligono_ColocaFT4]
+      - [0x3C668, c, Poligono_ColocaGT4]
+      - [0x3C73C, c, Pantalla_EsperaSegundos]
+      - [0x3C790, c, Recogida_QuitaHechas]
+      - [0x3C7FC, c, Zona_AbreHechas]
+      - [0x3C8E0, c, Casilla_ApuntaHecha]
+      - [0x3C91C, c, Casilla_MarcaHechas]
+      - [0x3C994, c, Voz_ApuntaAviso]
+      - [0x3C9C8, c, Voz_FaltaAviso]
+      - [0x3C9EC, c, Juego_BorraHechos]
+      - [0x3CA90, c, Objeto_DesvaneceQuitado]
+      - [0x3CC34, c, Objeto_DesvaneceDespellejado]
+      - [0x3CCF8, c, Sprite_CargaTexto]
+      - [0x3CDC8, c, Zona_Empuja]
+      - [0x3D1E8, c, Zona_Busca]
+      - [0x3D31C, c, Inventario_Hallazgos]
+      - [0x3DE30, c, Zona_BuscaDelante]
+      - [0x3DF54, c, Inventario_TieneObjeto]
+      - [0x3DFB4, c, Inventario_TieneEquipo]
+      - [0x3E014, c, Zona_MarcaTodas]
+      - [0x3E0F8, c, Efecto_PreparaTodos]
+      - [0x3E178, c, Efecto_QuitaDeKain]
+      - [0x3E1B4, c, Kain_RecibeEfecto]
+      - [0x3E414, c, Efecto_LanzaObjeto]
+      - [0x3EA1C, c, Efecto_GolpeaAlSalir]
+      - [0x3EB1C, c, Efecto_Anima]
+      - [0x3EDB0, c, Efecto_SigueLanzamiento]
+      - [0x3F2AC, c, Batalla_Bandos]
+      - [0x3F594, c, Batalla_CreaPrimero]
+      - [0x3F5F4, c, Objeto_Plantillas]
+      - [0x3FC6C, c, Objeto_EligeGolpe]
+      - [0x3FDBC, c, Video]
+      - [0x405F4, c, Video_EsperaCuadro]
+      - [0x4068C, c, Video_EmpiezaCD]
+      - [0x406D8, c, Sonido]
+      - [0x49BB4, c, Pill]
+      - [0x4ACA8, c, Pill_LiberaPrimera]
+      - [0x4ACBC, c, Pill_LeeSectores]
+      - [0x4ADA4, c, Pill_ErrorFatal]
+      - [0x4ADDC, c, Pill_ReiniciaCD]
+      - [0x4AE40, c, Jefe_Preparacion]
+      - [0x4B268, c, Lzss]
+      - [0x4B43C, c, Audio]
+      - [0x4C124, c, Audio_Detiene]
+      - [0x4C1A8, c, Opciones_Menu]
+      - [0x4C740, c, Opciones_DibujaMenu]
+      - [0x4C8A8, c, Opciones_AbreVolumen]
+      - [0x4CCD8, c, Opciones_CargaVolumen]
+      - [0x4CDDC, c, Opciones_DibujaBarra]
+      - [0x4CFE4, c, Opciones_DibujaVolumen]
+      - [0x4D250, c, Opciones_AbreVideos]
+      - [0x4D674, c, Opciones_CargaVideos]
+      - [0x4D7DC, c, Opciones_DibujaVideo]
+      - [0x4D89C, c, Opciones_DibujaSalir]
+      - [0x4D910, c, Opciones_AbreBotones]
+      - [0x4DCB8, c, Opciones_CargaBotones]
+      - [0x4DD98, c, Opciones_DibujaBotones]
+      - [0x4DEE4, c, Opciones_AsignaBoton]
+      - [0x4DFB0, c, Reloj_PoneColorLuz]
+      - [0x4E298, c, Reloj_PoneTramo]
+      - [0x4E344, c, Reloj_Avanza]
+      - [0x4E65C, c, Nupraptor_Avanza]
+      - [0x4E728, c, Nupraptor_LanzaFila]
+      - [0x4EAA4, c, Nupraptor_MueveFila]
+      - [0x4F474, c, Nupraptor_DibujaFila]
+      - [0x4F698, c, Jefe_DibujaAparece]
+      - [0x4F724, c, Jefe_DibujaDesvanece]
+      - [0x4F7AC, c, Nupraptor_DaVueltaFilas]
+      - [0x4F8DC, c, Nupraptor_FilaTocaAKain]
+      - [0x4F914, c, Nupraptor_GolpeaConFila]
+      - [0x4F9E4, c, Nupraptor_Corro]
+      - [0x50A58, c, Partida_LeeNombre]
+      - [0x50BB4, c, Partida_Menus]
+      - [0x59108, c, Marcador_Reinicia]
+      - [0x59574, c, Partida_EligeNombre]
+      - [0x5976C, c, Partida_CalculaSuma]
+      - [0x597F0, c, Partida_AvanzaCrc]
+      - [0x59824, c, Malek_Avanza]
+      - [0x598B8, c, Kain_DaGolpeado]
+      - [0x59A24, c, Malek_Empieza]
+      - [0x59A60, c, Malek_AtiendeGolpe]
+      - [0x59CE8, c, Malek_RepiteAtaque]
+      - [0x59E34, c, Malek_SigueFase]
+      - [0x5A058, c, Malek_EmpiezaBarrido]
+      - [0x5A184, c, Malek_AnimaBarrido]
+      - [0x5A5A0, c, Malek_GolpeaBarrido]
+      - [0x5A730, c, Azimuth_DibujaSalto]
+      - [0x5A850, c, Azimuth_DibujaAparece]
+      - [0x5A8A8, c, Azimuth_LlamaAyudante]
+      - [0x5A9F4, c, Azimuth_DibujaCaidaAyudante]
+      - [0x5AB80, c, Azimuth_CreaAyudante]
+      - [0x5ACC8, c, Azimuth_EsquivaEfectos]
+      - [0x5AD88, c, Moebius_Avanza]
+      - [0x5AF20, c, Moebius]
+      - [0x5B668, c, Objeto_MandaA]
+      - [0x5B6DC, c, Objeto_EmpiezaCaida]
+      - [0x5B738, c, Mortanius_Avanza]
+      - [0x5B858, c, Mortanius_LlamaPrimeros]
+      - [0x5B9FC, c, Mortanius_LlamaMas]
+      - [0x5BB64, c, Mortanius_CuentaAyudantes]
+      - [0x5BBCC, c, Mortanius_LuchaSolo]
+      - [0x5BECC, c, Casilla_BuscaCercaDeKain]
+      - [0x5BFE8, c, Mortanius_DaRadio]
+      - [0x5C0F0, c, Objeto_CentraEnCasilla]
+      - [0x5C11C, c, Objeto_BuscaHueco]
+      - [0x5C1A8, c, Mortanius_Empieza]
+      - [0x5C1FC, c, Elzevir_Avanza]
+      - [0x5C3B4, c, Elzevir_AvanzaAyudante]
+      - [0x5C4CC, c, Elzevir_LevantaMuerto]
+      - [0x5C5DC, c, Elzevir_LlamaAyudante]
+      - [0x5C73C, c, Elzevir_RevientaAyudante]
+      - [0x5C778, c, Bane_Avanza]
+      - [0x5C8F0, c, Bane_PoneCharco]
+      - [0x5CB68, c, DeJoule_LanzaCorro]
+      - [0x5CD0C, c, DeJoule_MueveCorro]
+      - [0x5CFD4, c, DeJoule_DibujaCorro]
+      - [0x5D128, c, DeJoule_CorroTocaAKain]
+      - [0x5D160, c, DeJoule_GastaProyectil]
+      - [0x5D1E0, c, DeJoule_GastaCorro]
+      - [0x5D260, c, DeJoule_GolpeaConCorro]
+      - [0x5D350, c, DeJoule_RecibeGolpe]
+      - [0x5D43C, c, DeJoule_ApagaCorro]
+      - [0x5D474, c, DeJoule_EnciendeCorro]
+      - [0x5D498, c, Unspoken]
+      - [0x5D8C0, c, Unspoken_SacudeVista]
+      - [0x5DA40, c, William]
+      - [0x5DC68, c, Tarjeta_Inicia]
+      - [0x5DCA0, c, Tarjeta_Acceso]
+      - [0x5E90C, c, Tarjeta_Archivos]
+      - [0x5EB48, c, Resultados_Muestra]
+      - [0x5ED14, c, Resultados_Carga]
+      - [0x5EDE8, c, Resultados_Dibuja]
+      - [0x5FB08, c, Creditos]
+      - [0x60DE8, c, Voz_EsperaCola]
+      - [0x60E70, c, Voz_Escenas]
+      - [0x65AB4, c, Objeto_PreparaEscena]
+      - [0x65AF4, c, Objeto_PoneCuadroInicial]
+      - [0x65B7C, c, Imagen_CargaPowerup]
+      - [0x65C34, c, Pantalla_PreparaMVP]
+      - [0x65C88, c, Pantalla_MuestraMVP]
+      - [0x65F98, c, Juego_PoneEtapa]
+      - [0x66EC0, c, Juego_PoneValoresIniciales]
+      - [0x67A58, asm, 67A58]
+      - [0x79B10, data, 0x79B10] # vacio, para separar los dos archivos
+      - [0x79B10, .data, Sprite_Cargados] # g_personajes_cargados
+      - [0x79B1C, data, 0x79B1C] # vacio, para separar los dos archivos
+      - [0x79B1C, .data, Juego_Direcciones] # g_avance_x, g_avance_y, g_paso_x y g_paso_y
+      - [0x79BAC, data, 79BAC] # vacio, para separar los dos archivos
+      - [0x79BAC, .data, Escena_Tablas] # de g_huecos_x a g_sacude_tabla
+      - [0x79C58, data, 79C58] # vacio, para separar los dos archivos
+      - [0x79C58, .data, Batalla_Reglas] # g_batalla_refuerzos y g_bando1_tipos
+      - [0x79C70, data, 79C70] # vacio, para separar los dos archivos
+      - [0x79C70, .data, Juego_Signos] # g_direccion_signos
+      - [0x79C7C, data, 79C7C] # vacio, para separar los dos archivos
+      - [0x79C7C, .data, Sprite_Tablas] # de g_personajes_pixeles a g_tramos_alto
+      - [0x79D7C, data, 79D7C] # vacio, para separar los dos archivos
+      - [0x79D7C, .data, Hechizo_Reglas] # de g_rapidas a g_hechizo_cargas
+      - [0x79E90, data, 79E90] # vacio, para separar los dos archivos
+      - [0x79E90, .data, Marcador_Partes] # de g_parte_lista_golpes a g_parte_dibujado
+      - [0x79F80, data, 79F80] # vacio, para separar los dos archivos
+      - [0x79F80, .data, Hechizo_Cuadros] # de g_lanza_primero a g_luces_paso
+      - [0x7A700, data, 7A700] # vacio, para separar los dos archivos
+      - [0x7A700, .data, Recogida_Salto] # g_salto_x y g_salto_y
+      - [0x7A7F0, data, 7A7F0] # vacio, para separar los dos archivos
+      - [0x7A7F0, .data, Zona_Despedida] # g_despedida_x y g_despedida_y
+      - [0x7A8F0, data, 7A8F0] # vacio, para separar los dos archivos
+      - [0x7A8F0, .data, Escena_Cuentas] # g_giro_cuenta y g_sistemas_usados
+      - [0x7A920, data, 7A920] # vacio, para separar los dos archivos
+      - [0x7A920, .data, Malek_Disparos] # g_proyectiles_datos
+      - [0x7A93C, data, 0x7A93C] # vacio, para separar los dos archivos
+      - [0x7A93C, .data, Partida_Archivos] # g_partida_nombre1 y g_partida_nombre2
+      - [0x7A97C, data, 7A97C] # cabecera de las partidas, con su icono
+      - [0x7AA7C, .data, Juego_Transiciones] # de g_destinos_plano_x a g_trucos_botones
+      - [0x7ABD0, data, 7ABD0] # vacio, para separar los dos archivos
+      - [0x7ABD0, .data, Partida_Avisos] # de g_aviso_opciones a g_aviso_primera
+      - [0x7AD5C, data, 7AD5C] # vacio, para separar los dos archivos
+      - [0x7AD5C, .data, Inventario_Menu] # de g_icono0_entra a g_icono2_sale
+      - [0x7AFF4, data, 0x7AFF4] # vacio, para separar los dos archivos
+      - [0x7AFF4, .data, Sprite_Lectura] # de g_nombre_armaduras a g_nombre_proyectiles
+      - [0x7B0C4, data, 0x7B0C4] # vacio, para separar los dos archivos
+      - [0x7B0C4, .data, Kain_Dano] # g_formas_dano
+      - [0x7B134, data, 7B134] # vacio, para separar los dos archivos
+      - [0x7B134, .data, Particula_Sangre] # g_sangre_sitio
+      - [0x7B2D8, data, 7B2D8] # vacio, para separar los dos archivos
+      - [0x7B2D8, .data, Objeto_Cuadros] # de g_personajes_lista_anda a g_tipos_animaciones
+      - [0x800A8, data, 800A8] # vacio, para separar los dos archivos
+      - [0x800A8, .data, Kain_Cuadros] # de g_kain_lista_anda a g_cambio_pasos
+      - [0x81BC8, data, 81BC8] # vacio, para separar los dos archivos
+      - [0x81BC8, .data, Plano_DibujaParte] # g_plano_mapas_x, g_plano_mapas_y y g_destinos_dy
+      - [0x81BF4, data, 81BF4] # vacio, para separar los dos archivos
+      - [0x81BF4, .data, Video] # de g_videos_cuadros a g_videos_extra_cuadros
+      - [0x81CE4, data, 81CE4] # vacio, para separar los dos archivos
+      - [0x81CE4, .data, Sonido] # g_efectos_tamano
+      - [0x81D98, data, 81D98] # vacio, para separar los dos archivos
+      - [0x81D98, .data, Reloj_PoneColorLuz] # g_reloj_colores
+      - [0x81FD8, data, 0x81FD8] # vacio, para separar los dos archivos
+      - [0x81FD8, .data, Partida_LeeNombre] # g_letras_sjis
+      - [0x82098, data, 0x82098] # vacio, para separar los dos archivos
+      - [0x82098, .data, Creditos] # g_letras_ancho
+      - [0x82150, data, 82150] # frases del final y de los creditos, y despues las librerias
+      - [0x983D8, .sdata, Juego_Varios] # g_voz_pausa, g_concept_intacto y tablas a y b locales de Kain_OfreceEnAltar
+      - [0x983F0, data, 0x983F0] # vacio: splat no admite dos .sdata seguidos
+      - [0x983F0, .sdata, Juego_Variables] # de D_800A7BF0 a D_800A7EC0
+      - [0x986C4, data, 0x986C4] # vacio: splat no admite dos .sdata seguidos
+      - [0x986C4, .sdata, Mapa_CargaTextura] # "GAME/" (Mapa_CargaTextura)
+      - [0x986CC, data, 986CC] # vacio: splat no admite dos .sdata seguidos
+      - [0x986CC, .sdata, Inventario_Menu] # g_inventario_voz
+      - [0x986D0, data, 0x986D0] # vacio: splat no admite dos .sdata seguidos
+      - [0x986D0, .sdata, Sprite_Lectura] # cadenas cortas, de "SKN_" a ".SDR"
+      - [0x987B0, data, 987B0] # vacio: splat no admite dos .sdata seguidos
+      - [0x987B0, .sdata, Recogida_DibujaEnergia] # tablas ancho y u locales de Recogida_DibujaEnergia
+      - [0x987C0, data, 987C0] # vacio: splat no admite dos .sdata seguidos
+      - [0x987C0, .sdata, Juego_PreparaPoligonos] # rectangulo tw local de Juego_PreparaPoligonos
+      - [0x987C8, data, 987C8] # vacio: splat no admite dos .sdata seguidos
+      - [0x987C8, .sdata, Kain_Movimiento] # tabla giro local de Kain_DaPaso
+      - [0x987CC, data, 0x987CC] # vacio: splat no admite dos .sdata seguidos
+      - [0x987CC, .sdata, Kain_Animacion] # de g_kain_lista_empujado a g_disparo_paso
+      - [0x987D8, data, 987D8] # vacio: splat no admite dos .sdata seguidos
+      - [0x987D8, .sdata, Depura_Contador] # "%d,%d\n" y "%d %cm\n" (Depura_MuestraEstado)
+      - [0x987E8, data, 987E8] # vacio: splat no admite dos .sdata seguidos
+      - [0x987E8, .sdata, Particula_Tiempo] # g_tiempo_empezadas
+      - [0x987EC, data, 0x987EC] # vacio: splat no admite dos .sdata seguidos
+      - [0x987EC, .sdata, Inventario_AbreRapida] # g_rapidas_formas
+      - [0x987F4, data, 0x987F4] # vacio: splat no admite dos .sdata seguidos
+      - [0x987F4, .sdata, Inventario_ListaRapida] # tablas n, w y h locales de Inventario_DibujaMarcoRapida
+      - [0x9880C, data, 9880C] # vacio: splat no admite dos .sdata seguidos
+      - [0x9880C, .sdata, Plano_Objetivos] # tablas orden (compartida) y cnt de Plano_DescubreSecciones y Plano_PoneObjetivo
+      - [0x9881C, data, 9881C] # vacio: splat no admite dos .sdata seguidos
+      - [0x9881C, .sdata, Kain_MueveMurcielagos] # tablas mapa, seccion, casx y casy locales de Kain_MueveMurcielagos
+      - [0x9883C, data, 9883C] # vacio: splat no admite dos .sdata seguidos
+      - [0x9883C, .sdata, Kain_EmpiezaVueloForzado] # g_vuelo_forzado
+      - [0x98840, data, 98840] # vacio: splat no admite dos .sdata seguidos
+      - [0x98840, .sdata, Azar_DeTabla] # g_azar_tabla
+      - [0x98844, data, 98844] # vacio: splat no admite dos .sdata seguidos
+      - [0x98844, .sdata, Efecto_LanzaObjeto] # tabla t local de Efecto_LanzaObjeto
+      - [0x98848, data, 98848] # vacio: splat no admite dos .sdata seguidos
+      - [0x98848, .sdata, Video] # g_video_datos0 a g_video_alto
+      - [0x98860, data, 98860] # vacio: splat no admite dos .sdata seguidos
+      - [0x98860, .sdata, Sonido] # g_voz_spu y g_efectos_leido
+      - [0x98868, data, 0x98868] # vacio: splat no admite dos .sdata seguidos
+      - [0x98868, .sdata, Pill] # D_800A8068 a g_cd_leyendo
+      - [0x9887C, data, 0x9887C] # vacio: splat no admite dos .sdata seguidos
+      - [0x9887C, .sdata, Audio] # de D_800A807C a g_audio_estado
+      - [0x9888C, data, 9888C] # vacio: splat no admite dos .sdata seguidos
+      - [0x9888C, .sdata, Opciones_DibujaMenu] # tablas x, y, w y h locales de Opciones_DibujaMenu
+      - [0x988AC, data, 988AC] # vacio: splat no admite dos .sdata seguidos
+      - [0x988AC, .sdata, Nupraptor_LanzaFila] # tablas dir y fila locales de Nupraptor_LanzaFila
+      - [0x988B4, data, 988B4] # vacio: splat no admite dos .sdata seguidos
+      - [0x988B4, .sdata, Nupraptor_GolpeaConFila] # tabla golpe local de Nupraptor_GolpeaConFila
+      - [0x988BC, data, 988BC] # vacio: splat no admite dos .sdata seguidos
+      - [0x988BC, .sdata, Partida_Menus] # version de las partidas, columnas de la lista de archivos, ".TIM", texto, "bu00:", "bu10:", filas y destino
+      - [0x988EC, data, 988EC] # vacio: splat no admite dos .sdata seguidos
+      - [0x988EC, .sdata, Malek_AtiendeGolpe] # tablas dx y dy locales de Malek_AtiendeGolpe
+      - [0x988FC, data, 988FC] # vacio: splat no admite dos .sdata seguidos
+      - [0x988FC, .sdata, Objeto_MandaA] # tabla t local de Objeto_MandaA
+      - [0x98904, data, 98904] # vacio: splat no admite dos .sdata seguidos
+      - [0x98904, .sdata, Mortanius_LlamaMas] # tabla pos y variable sitio de Mortanius_LlamaMas
+      - [0x98910, data, 98910] # vacio: splat no admite dos .sdata seguidos
+      - [0x98910, .sdata, Unspoken] # g_unspoken_muerto
+      - [0x98914, data, 98914] # vacio: splat no admite dos .sdata seguidos
+      - [0x98914, .sdata, Unspoken_SacudeVista] # tabla d local de Unspoken_SacudeVista
+      - [0x9891C, data, 9891C] # vacio: splat no admite dos .sdata seguidos
+      - [0x9891C, .sdata, Tarjeta_Archivos] # "bu00:" (compartida) y "bu10:" de Tarjeta_Formatea y Tarjeta_ListaArchivos
+      - [0x9892C, data, 9892C] # vacio: splat no admite dos .sdata seguidos
+      - [0x9892C, .sdata, Creditos] # g_creditos_cafe a D_800A812E, tabla espera de Creditos_Muestra y textos de los creditos
+      - { start: 0x98998, type: bss, vram: 0x800A8198, name: bss_800A8198 }
+  # 0x98998-0x99000: ceros de relleno a multiplo de 2048 (lo agrega tools/baseline.sh)
+  - [0x98998]

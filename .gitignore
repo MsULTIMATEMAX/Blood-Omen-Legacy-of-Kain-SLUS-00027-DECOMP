@@ -1,0 +1,26 @@
+# Nada derivado del juego entra a git
+disks/
+asm/
+assets/
+build/
+ghidra/
+dumps/
+*.bin
+*.cue
+*.iso
+*.img
+*.elf
+*.STR
+*.VAG
+*.BIG
+*.EXE
+SLUS_*
+SLES_*
+SLPS_*
+!config/**
+# Herramientas regenerables
+.venv/
+toolchain/
+__pycache__/
+*.o
+*.d

@@ -1,0 +1,3 @@
+# Los guiones de tools/ necesitan finales de linea de Linux tambien en Windows
+* text=auto eol=lf
+*.xz binary
